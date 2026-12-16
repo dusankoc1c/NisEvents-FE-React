@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NišEvents Admin — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:          #18150F;
+  --muted:        #7A746C;
+  --border:       #E2DBD0;
+  --cream:        #F7F3EC;
+  --paper:        #FDFAF5;
+  --accent:       #D94F2B;
+  --green:        #1A7A4A;
+  --red:          #C0392B;
+  --tag-bg:       #EEE8DD;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Outfit', sans-serif;
+  --max-w:        1100px;
+  --pad:          clamp(0.75rem, 3vw, 2rem);
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ── */
+header {
+  background: var(--ink);
+  padding: 0 var(--pad);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.nav-inner {
+  max-width: var(--max-w); margin: 0 auto;
+  height: 58px; display: flex;
+  align-items: center; justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.3rem; font-weight: 900; color: #fff;
+  flex-shrink: 0;
+}
+
+.logo span { color: #F5B97A; }
+
+.nav-links { display: flex; gap: 1rem; align-items: center; flex-wrap: nowrap; }
+
+.nav-links a {
+  font-size: 0.82rem; font-weight: 500;
+  color: rgba(255,255,255,0.6); transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-links a:hover, .nav-links a.active { color: #fff; }
+
+.btn-logout {
+  font-size: 0.78rem; font-weight: 500;
+  color: rgba(255,255,255,0.5); background: none;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.3rem 0.75rem; border-radius: 999px;
+  cursor: pointer; transition: all 0.2s;
+  font-family: var(--font-body); white-space: nowrap;
+}
+
+.btn-logout:hover { color: #fff; border-color: rgba(255,255,255,0.5); }
+
+/* ── MAIN ── */
+main {
+  max-width: var(--max-w); margin: 0 auto;
+  padding: 1.5rem var(--pad) 3rem;
+}
+
+/* ── PAGE HEAD ── */
+.page-head {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap; gap: 0.75rem;
+}
+
+.page-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4vw, 1.75rem);
+  font-weight: 900; letter-spacing: -0.5px;
+}
+
+.btn-primary {
+  padding: 0.6rem 1.2rem; border-radius: 10px;
+  border: none; background: var(--accent); color: #fff;
+  font-family: var(--font-body); font-size: 0.85rem;
+  font-weight: 600; cursor: pointer; transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.btn-primary:hover { opacity: 0.85; }
+
+/* ── STATS ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem; margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem 1.25rem;
+}
+
+.stat-label {
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.35rem;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.75rem; font-weight: 900; color: var(--ink);
+}
+
+/* ── SEARCH ── */
+.search-wrap {
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--paper);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus { border-color: var(--ink); }
+
+/* ── FILTER ── */
+.filter-row {
+  display: flex; gap: 0.5rem;
+  margin-bottom: 1.25rem; flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.38rem 0.9rem; border-radius: 999px;
+  border: 1.5px solid var(--border); background: transparent;
+  font-family: var(--font-body); font-size: 0.8rem;
+  font-weight: 500; color: var(--muted); cursor: pointer; transition: all 0.18s;
+}
+
+.filter-btn:hover { border-color: var(--ink); color: var(--ink); }
+.filter-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ── TABLE ── */
+.table-wrap {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  overflow-x: auto;
+}
+
+table { width: 100%; border-collapse: collapse; min-width: 400px; }
+thead { background: var(--tag-bg); }
+
+th {
+  text-align: left; padding: 0.75rem 1rem;
+  font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); white-space: nowrap;
+}
+
+td {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem; vertical-align: middle;
+}
+
+tr:hover td { background: #faf7f2; }
+
+.td-title { font-weight: 600; color: var(--ink); }
+.td-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+
+.badge {
+  display: inline-block; padding: 0.18rem 0.6rem;
+  border-radius: 999px; font-size: 0.68rem; font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-featured { background: #FEF3C7; color: #92400E; }
+.badge-regular  { background: var(--tag-bg); color: var(--muted); }
+
+.action-btns { display: flex; gap: 0.4rem; }
+
+.btn-edit {
+  padding: 0.3rem 0.75rem; border-radius: 8px;
+  border: 1.5px solid var(--border); background: transparent;
+  font-family: var(--font-body); font-size: 0.75rem;
+  font-weight: 500; color: var(--ink); cursor: pointer; transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn-edit:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+
+.btn-delete {
+  padding: 0.3rem 0.75rem; border-radius: 8px;
+  border: 1.5px solid #ffd5d0; background: transparent;
+  font-family: var(--font-body); font-size: 0.75rem;
+  font-weight: 500; color: var(--red); cursor: pointer; transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.btn-delete:hover { background: var(--red); color: #fff; border-color: var(--red); }
+
+/* ── EMPTY / LOADING ── */
+.empty-state {
+  text-align: center; padding: 3rem 1rem;
+  color: var(--muted); font-size: 0.9rem;
+}
+
+.empty-state .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.loading { text-align: center; padding: 2rem; color: var(--muted); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200; padding: 1rem;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+  background: #fff; border-radius: 16px;
+  padding: 1.75rem; max-width: 380px; width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;
+}
+
+.modal p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.modal-btns { display: flex; gap: 0.75rem; justify-content: flex-end; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+  .nav-links a[href="../index.html"] { display: none; }
+}
+
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+  .stat-card { padding: 0.85rem; }
+  .stat-value { font-size: 1.4rem; }
+  .stat-label { font-size: 0.62rem; }
+
+  /* Sakrij manje bitne kolone na malim ekranima */
+  th:nth-child(3), td:nth-child(3),
+  th:nth-child(4), td:nth-child(4) { display: none; }
+
+  .page-head h1 { font-size: 1.3rem; }
+  .btn-primary { font-size: 0.8rem; padding: 0.5rem 1rem; }
+}
+
+@media (max-width: 400px) {
+  .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 0.4rem; }
+  .stat-card { padding: 0.75rem 0.5rem; }
+  .stat-value { font-size: 1.25rem; }
+  .nav-links a { font-size: 0.75rem; }
+  .logo { font-size: 1.1rem; }
+}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="logo">Niš<span>Events</span> <span style="font-family:var(--font-body);font-size:0.75rem;opacity:0.5;font-weight:400;">admin</span></div>
+      <div class="nav-links">
+        <a href="dashboard.html" class="active">Događaji</a>
+        <a href="venues.html">Mesta</a>
+        <a href="../index.html" target="_blank">↗ Sajt</a>
+        <button class="btn-logout" onclick="logout()">Odjavi se</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Događaji</h1>
+      <button class="btn-primary" onclick="window.location.href='event-form.html'">+ Dodaj događaj</button>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Ukupno događaja</div>
+        <div class="stat-value" id="stat-total">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Istaknuti</div>
+        <div class="stat-value" id="stat-featured">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Mesta</div>
+        <div class="stat-value" id="stat-venues">—</div>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="setFilter(this, 'all')">Svi</button>
+      <button class="filter-btn" onclick="setFilter(this, 'featured')">⭐ Istaknuti</button>
+      
+    </div>
+
+    <div style="margin-bottom:1.25rem;">
+        <input type="text" id="search-input" placeholder="Pretraži događaje..." 
+          oninput="searchEvents(this.value)"
+          style="width:100%;padding:0.7rem 1rem;border:1.5px solid var(--border);
+          border-radius:10px;font-family:var(--font-body);font-size:0.9rem;
+          color:var(--ink);background:var(--cream);outline:none;" />
+    </div>
+
+    
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <div class="loading" id="loading">Učitavanje...</div>
+      <table id="events-table" style="display:none;">
+        <thead>
+          <tr>
+            <th>Događaj</th>
+            <th>Datum</th>
+            <th>Mesto</th>
+            <th>Status</th>
+            <th>Akcije</th>
+          </tr>
+        </thead>
+        <tbody id="events-body"></tbody>
+      </table>
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="icon">📅</div>
+        Nema događaja. Dodaj prvi!
+      </div>
+    </div>
+  </main>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>Obriši događaj</h3>
+      <p>Da li si siguran? Ova akcija se ne može poništiti.</p>
+      <div class="modal-btns">
+        <button class="btn-edit" onclick="closeModal()">Odustani</button>
+        <button class="btn-delete" id="confirm-delete-btn">Obriši</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API = 'https://nisevent-backend-production.up.railway.app';
+    const token = localStorage.getItem('token');
+    let allEvents = [];
+    let deleteId = null;
+
+    if (!token) window.location.href = 'login.html';
+
+    const headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + token
+    };
+
+    function isEventPast(dateVal) {
+      if (!dateVal) return false;
+      let y, m, d;
+      if (Array.isArray(dateVal)) {
+        [y, m, d] = dateVal;
+      } else {
+        [y, m, d] = dateVal.split('-').map(Number);
+      }
+      
+      const eventDate = new Date(y, m - 1, d);
+      const now = new Date();
+      
+      // Ako je pre 3 ujutru, poredimo sa jucerasnjim datumom
+      // Dogadjaj od cetvrka ostaje aktivan do petka u 3 ujutru
+      const cutoff = new Date();
+      if (now.getHours() < 3) {
+        cutoff.setDate(cutoff.getDate() - 1);
+      }
+      cutoff.setHours(0, 0, 0, 0);
+      
+      return eventDate < cutoff;
+    }
+
+    async function loadData() {
+      try {
+        const [eventsRes, venuesRes] = await Promise.all([
+          fetch(`${API}/api/events`, { headers }),
+          fetch(`${API}/api/venues`, { headers })
+        ]);
+
+        if (eventsRes.status === 401) { logout(); return; }
+
+        allEvents = await eventsRes.json();
+        const venues = await venuesRes.json();
+
+        // Stats
+        document.getElementById('stat-total').textContent = allEvents.length;
+        document.getElementById('stat-featured').textContent = allEvents.filter(e => e.featured).length;
+        document.getElementById('stat-venues').textContent = venues.length;
+
+        renderEvents(allEvents);
+      } catch (err) {
+        document.getElementById('loading').textContent = 'Greška pri učitavanju.';
+      }
+    }
+
+    function renderEvents(events) {
+  const loading = document.getElementById('loading');
+  const table = document.getElementById('events-table');
+  const empty = document.getElementById('empty-state');
+  const tbody = document.getElementById('events-body');
+
+  loading.style.display = 'none';
+
+  if (events.length === 0) {
+    table.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+
+  empty.style.display = 'none';
+  table.style.display = 'table';
+
+  tbody.innerHTML = events.map(e => {
+    const past = isEventPast(e.eventDate); // ← definisi past ovde
+    return `
+      <tr style="${past ? 'opacity:0.5;' : ''}">
+        <td>
+          <div class="td-title">${e.title}</div>
+          <div class="td-sub">${e.category?.name || '—'}</div>
+        </td>
+        <td>${formatDate(e.eventDate)}<br>
+          <span style="color:var(--muted);font-size:0.78rem;">${e.eventTime?.substring(0,5)}h</span>
+        </td>
+        <td>${e.venue?.name || '—'}</td>
+        <td>
+          ${past
+            ? `<span class="badge" style="background:#FEE2E2;color:#C0392B;">Prošlo</span>`
+            : `<span class="badge ${e.featured ? 'badge-featured' : 'badge-regular'}">
+                ${e.featured ? '⭐ Istaknuto' : 'Redovan'}
+               </span>`
+          }
+        </td>
+        <td>
+          <div class="action-btns">
+            <button class="btn-edit" onclick="editEvent(${e.id})">Uredi</button>
+            <button class="btn-delete" onclick="confirmDelete(${e.id})">Obriši</button>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+}
+    function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  let y, m, d;
+  if (Array.isArray(dateStr)) {
+    [y, m, d] = dateStr;
+  } else {
+    [y, m, d] = dateStr.split('-').map(Number);
+  }
+  const date = new Date(y, m - 1, d);
+  return date.toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+    function setFilter(btn, type) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (type === 'featured') {
+        renderEvents(allEvents.filter(e => e.featured));
+      } else {
+        renderEvents(allEvents);
+      }
+    }
+
+    function editEvent(id) {
+      window.location.href = `event-form.html?id=${id}`;
+    }
+
+    function confirmDelete(id) {
+      deleteId = id;
+      document.getElementById('modal').classList.add('show');
+      document.getElementById('confirm-delete-btn').onclick = () => deleteEvent(id);
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('show');
+      deleteId = null;
+    }
+
+    async function deleteEvent(id) {
+      try {
+        await fetch(`${API}/api/events/${id}`, { method: 'DELETE', headers });
+        closeModal();
+        loadData();
+      } catch (err) {
+        alert('Greška pri brisanju.');
+      }
+    }
+
+
+    function logout() {
+      localStorage.removeItem('token');
+      window.location.href = 'login12.html';
+    }
+
+    function searchEvents(query) {
+      const q = query.toLowerCase().trim();
+      if (!q) {
+        renderEvents(allEvents);
+        return;
+      }
+      const filtered = allEvents.filter(e =>
+        e.title.toLowerCase().includes(q) ||
+        e.venue?.name.toLowerCase().includes(q) ||
+        e.category?.name.toLowerCase().includes(q)
+      );
+      renderEvents(filtered);
+    }
+
+    loadData();
+  </script>
+
+</body>
+</html>

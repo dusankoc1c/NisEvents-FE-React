@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NišOut Admin — Mesta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="venues.css" />
+</head>
+<body>
+
+  <header>
+    <div class="nav-inner">
+      <div class="logo">Niš<span>Events</span> <span style="font-family:var(--font-body);font-size:0.75rem;opacity:0.5;font-weight:400;">admin</span></div>
+      <div class="nav-links">
+        <a href="dashboard.html">Događaji</a>
+        <a href="venues.html" class="active">Mesta</a>
+        <a href="../index.html" target="_blank">↗ Sajt</a>
+        <button class="btn-logout" onclick="logout()">Odjavi se</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Mesta</h1>
+    </div>
+
+    
+
+    <!-- TABELA -->
+    <div>
+      <div style="margin-bottom:1.25rem;">
+        <input type="text" id="venue-search" placeholder="Pretraži mesta..."
+          oninput="searchVenues(this.value)"
+          style="width:100%;padding:0.7rem 1rem;border:1.5px solid var(--border);
+          border-radius:10px;font-family:var(--font-body);font-size:0.9rem;
+          color:var(--ink);background:var(--cream);outline:none;" />
+      </div>
+
+      <div class="table-wrap">
+        <div class="loading" id="loading">Učitavanje...</div>
+        <table id="venues-table" style="display:none;">
+          <thead>
+            <tr>
+              <th>Naziv</th>
+              <th>Adresa</th>
+              <th>Akcije</th>
+            </tr>
+          </thead>
+          <tbody id="venues-body"></tbody>
+        </table>
+        <div class="empty-state" id="empty-state" style="display:none;">
+          <div class="icon">📍</div>
+          Nema mesta. Dodaj prvo!
+        </div>
+      </div>
+    </div>
+
+    <!-- FORMA -->
+    <div class="form-card">
+      <h2 id="form-title">Dodaj mesto</h2>
+
+      <div class="alert alert-success" id="alert-success">Mesto je uspešno sačuvano!</div>
+      <div class="alert alert-error" id="alert-error">Greška. Pokušaj ponovo.</div>
+
+      <div class="form-group">
+        <label for="name">Naziv mesta *</label>
+        <input type="text" id="name" placeholder="npr. Tvrđava Niš" />
+      </div>
+      <div class="form-group">
+        <label for="address">Adresa</label>
+        <input type="text" id="address" placeholder="npr. Tvrđava bb, Niš" />
+      </div>
+      <div class="form-group">
+        <label for="maps-url">Google Maps link</label>
+        <input type="text" id="maps-url" placeholder="https://maps.google.com/..." />
+      </div>
+      <!-- Google Rating -->
+      <div class="form-group">
+        <label for="input-rating">Google ocena</label>
+        <input type="number" id="input-rating" 
+              min="1" max="5" step="0.1" 
+              placeholder="npr. 4.5" />
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-cancel-form" id="cancel-btn" onclick="resetForm()">Odustani</button>
+        <button class="btn-primary" id="save-btn" onclick="saveVenue()">Dodaj mesto</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <h3>Obriši mesto</h3>
+      <p>Da li si siguran? Brisanjem mesta, brisu se svi povezani dogadjaji</p>
+      <div class="modal-btns">
+        <button class="btn-edit" onclick="closeModal()">Odustani</button>
+        <button class="btn-delete" id="confirm-delete-btn">Obriši</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="venues.js"></script>
+
+</body>
+</html>
