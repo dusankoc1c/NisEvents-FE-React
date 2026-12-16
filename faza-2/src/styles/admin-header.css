@@ -1,0 +1,55 @@
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+/* "Events" u akcentnoj boji */
+.admin-header-logo > span:first-of-type { color: var(--accent); }
+
+.admin-header-badge {
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: #FBE9E3;
+  border-radius: 999px;
+}
+
+.admin-header-logout {
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: none;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.admin-header-logout:hover {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .admin-header { padding: 0.8rem 1rem; }
+}
