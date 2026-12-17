@@ -1,26 +1,39 @@
-import {useNavigate} from 'react-router';
-import {removeToken} from '../utils/token.js';
+import { NavLink, useNavigate } from 'react-router';
+import { removeToken } from '../utils/token.js';
 import '../styles/admin-header.css';
 
+function getLinkClass({ isActive }) {
+  if (isActive) {
+    return 'admin-nav-link admin-nav-link-active';
+  }
+  return 'admin-nav-link';
+}
+
 export const AdminHeader = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    const handleLogout = () => {
-        removeToken();
-        navigate('/admin/login');
-    };
+  function handleLogout() {
+    removeToken();
+    navigate('/admin/login');
+  }
 
-    
   return (
     <header className="admin-header">
-      <div className="admin-header-logo">
-        Niš<span>Events</span>
-        <span className="admin-header-badge">Admin</span>
-      </div>
+      <div className="admin-header-inner">
+        <div className="admin-header-brand">
+          <div className="admin-header-logo">
+            Niš<span>Events</span>
+          </div>
+          <span className="admin-header-badge">Admin</span>
+        </div>
 
-      <button className="admin-header-logout" type="button" onClick={handleLogout}>
-        Odjavi se
-      </button>
+        <nav className="admin-header-nav">
+          <NavLink to="/admin/dashboard" className={getLinkClass}>Događaji</NavLink>
+          <button className="admin-header-logout" type="button" onClick={handleLogout}>
+            Odjavi se
+          </button>
+        </nav>
+      </div>
     </header>
   );
-}
+};

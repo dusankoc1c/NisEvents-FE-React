@@ -1,0 +1,50 @@
+
+function createDate(dateValue) {
+  let year = 0;
+  let month = 0;
+  let day = 0;
+  let parts = [];
+
+  if (Array.isArray(dateValue)) {
+    year = dateValue[0];
+    month = dateValue[1];
+    day = dateValue[2];
+  } else {
+    parts = dateValue.split('-').map(Number);
+    year = parts[0];
+    month = parts[1];
+    day = parts[2];
+  }
+
+  return new Date(year, month - 1, day);
+}
+
+export function isEventPast(dateValue) {
+  let eventDate = null;
+  const now = new Date();
+  const cutoff = new Date();
+
+  if (!dateValue) {
+    return false;
+  }
+
+  eventDate = createDate(dateValue);
+
+  if (now.getHours() < 3) {
+    cutoff.setDate(cutoff.getDate() - 1);
+  }
+  cutoff.setHours(0, 0, 0, 0);
+
+  return eventDate < cutoff;
+}
+
+export function formatDate(dateValue) {
+  let date = null;
+
+  if (!dateValue) {
+    return '—';
+  }
+
+  date = createDate(dateValue);
+  return date.toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'short', year: 'numeric' });
+}

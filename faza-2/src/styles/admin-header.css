@@ -1,55 +1,86 @@
 .admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  padding: 0 var(--pad);
+}
+
+.admin-header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 2rem;
-  background: #fff;
-  border-bottom: 1px solid var(--border);
+  gap: 1rem;
+  max-width: var(--max-width);
+  height: 64px;
+  margin: 0 auto;
+}
+
+.admin-header-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
 }
 
 .admin-header-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
   font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 900;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #fff;
 }
 
-/* "Events" u akcentnoj boji */
-.admin-header-logo > span:first-of-type { color: var(--accent); }
+.admin-header-logo span { color: var(--gold); }
 
 .admin-header-badge {
-  padding: 0.2rem 0.6rem;
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent);
-  background: #FBE9E3;
-  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.admin-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.admin-nav-link {
+  position: relative;
+  padding: 0.4rem 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.2s;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link-active { color: #fff; }
+
+.admin-nav-link-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2rem;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
 }
 
 .admin-header-logout {
-  padding: 0.5rem 1rem;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  color: var(--ink);
+  color: rgba(255, 255, 255, 0.7);
   background: none;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
 
 .admin-header-logout:hover {
   color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
-}
-
-@media (max-width: 480px) {
-  .admin-header { padding: 0.8rem 1rem; }
+  border-color: rgba(255, 255, 255, 0.55);
 }

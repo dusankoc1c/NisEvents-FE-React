@@ -16,7 +16,7 @@ export const LoginPage = () => {
 
     const savedToken = getToken();
     if(savedToken) {
-        return <Navigate to="/admin/DashboardPage"  />;
+        return <Navigate to="/admin/dashboard"  />;
     }
 
     //slanje forme
