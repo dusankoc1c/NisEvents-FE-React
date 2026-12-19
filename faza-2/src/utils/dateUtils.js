@@ -48,3 +48,21 @@ export function formatDate(dateValue) {
   date = createDate(dateValue);
   return date.toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'short', year: 'numeric' });
 }
+
+export function toDateInputValue(dateValue) {
+  let date = null;
+  let year = 0;
+  let month = '';
+  let day = '';
+
+  if (!dateValue) {
+    return '';
+  }
+
+  date = createDate(dateValue);
+  year = date.getFullYear();
+  month = String(date.getMonth() + 1).padStart(2, '0');
+  day = String(date.getDate()).padStart(2, '0');
+
+  return year + '-' + month + '-' + day;
+}
