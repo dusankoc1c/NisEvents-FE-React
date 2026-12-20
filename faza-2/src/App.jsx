@@ -3,6 +3,7 @@ import { LoginPage } from './pages/admin/LoginPage.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { DashboardPage } from './pages/admin/DashboardPage.jsx';
 import { EventFormPage } from './pages/admin/EventFormPage.jsx';
+import { VenuesPage } from './pages/admin/VenuesPage.jsx';
 
 function App() {
   return (
@@ -47,6 +48,15 @@ function App() {
         element={
           <ProtectedRoute>
             <EventFormPage />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/admin/venues"
+        element={
+          <ProtectedRoute>
+            <VenuesPage />
           </ProtectedRoute>
         }
       />

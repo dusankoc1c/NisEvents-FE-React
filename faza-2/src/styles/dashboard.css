@@ -273,3 +273,10 @@
   .event-table th,
   .event-table td { padding: 0.8rem 0.9rem; }
 }
+
+.event-rating {
+  margin-top: 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #8A5A12;
+}

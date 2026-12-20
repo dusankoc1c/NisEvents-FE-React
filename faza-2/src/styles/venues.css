@@ -1,0 +1,83 @@
+.venues-main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.25rem var(--pad) 4rem;
+}
+
+.venues-head { margin-bottom: 1.75rem; }
+
+.venues-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.venues-subtitle {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.venue-form { margin-bottom: 1.75rem; }
+
+.venue-form-title {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.venue-form .form-actions { margin-top: 1.5rem; }
+
+.venue-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.venue-table th {
+  padding: 0.85rem 1.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+
+.venue-table td {
+  padding: 1rem 1.25rem;
+  font-size: 0.88rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--border);
+}
+
+.venue-table tbody tr:first-child td { border-top: none; }
+
+.venue-row:hover td { background: var(--paper); }
+
+.venue-name { font-weight: 500; }
+
+.venue-map-link {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.venue-map-link:hover { text-decoration: underline; }
+
+@media (max-width: 580px) {
+  .venue-table th,
+  .venue-table td { padding: 0.8rem 0.9rem; }
+}
+
+.venue-rating {
+  font-weight: 500;
+  white-space: nowrap;
+  color: #8A5A12;
+}

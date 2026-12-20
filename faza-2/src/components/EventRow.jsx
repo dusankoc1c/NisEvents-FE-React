@@ -7,6 +7,11 @@ export const EventRow = ({ eventItem, onEdit, onDelete }) => {
     let venueName = '-';
     let timeText = '-';
     let statusBadge = null;
+    let ratingBox = null;
+
+    if (eventItem.venue && eventItem.venue.googleRating !== null && eventItem.venue.googleRating !== undefined) {
+      ratingBox = <div className="event-rating">★ {eventItem.venue.googleRating}</div>;
+    }
 
     if(past) {
         rowClass = ' event-row event-row-past';
@@ -42,7 +47,10 @@ export const EventRow = ({ eventItem, onEdit, onDelete }) => {
         <div>{formatDate(eventItem.eventDate)}</div>
         <div className="event-time">{timeText}</div>
       </td>
-      <td className="col-venue">{venueName}</td>
+      <td className="col-venue">
+        <div>{venueName}</div>
+        {ratingBox}
+      </td>
       <td className="col-status">{statusBadge}</td>
       <td>
         <div className="row-actions">

@@ -29,6 +29,7 @@ export const AdminHeader = () => {
 
         <nav className="admin-header-nav">
           <NavLink to="/admin/dashboard" className={getLinkClass}>Događaji</NavLink>
+          <NavLink to="/admin/venues" className={getLinkClass}>Mesta</NavLink>
           <button className="admin-header-logout" type="button" onClick={handleLogout}>
             Odjavi se
           </button>
