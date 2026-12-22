@@ -34,3 +34,7 @@ export function buildImageUrl(imageUrl) {
 
   return API + imageUrl;
 }
+
+export async function publicFetch(path) {
+  return await fetch(API + path);
+}

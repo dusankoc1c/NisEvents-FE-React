@@ -1,5 +1,5 @@
 
-function createDate(dateValue) {
+export function createDate(dateValue) {
   let year = 0;
   let month = 0;
   let day = 0;
@@ -65,4 +65,38 @@ export function toDateInputValue(dateValue) {
   day = String(date.getDate()).padStart(2, '0');
 
   return year + '-' + month + '-' + day;
+}
+
+const MONTH_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun', 'Jul', 'Avg', 'Sep', 'Okt', 'Nov', 'Dec'];
+
+export function getDayOfMonth(dateValue) {
+  if (!dateValue) {
+    return '—';
+  }
+
+  return createDate(dateValue).getDate();
+}
+
+export function getMonthLabel(dateValue) {
+  if (!dateValue) {
+    return '';
+  }
+
+  return MONTH_LABELS[createDate(dateValue).getMonth()];
+}
+
+export function getWeekdayNumber(dateValue) {
+  if (!dateValue) {
+    return -1;
+  }
+
+  return createDate(dateValue).getDay();
+}
+
+export function formatDateShort(dateValue) {
+  if (!dateValue) {
+    return '—';
+  }
+
+  return createDate(dateValue).toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'short' });
 }

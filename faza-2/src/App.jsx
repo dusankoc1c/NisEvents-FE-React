@@ -4,10 +4,16 @@ import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { DashboardPage } from './pages/admin/DashboardPage.jsx';
 import { EventFormPage } from './pages/admin/EventFormPage.jsx';
 import { VenuesPage } from './pages/admin/VenuesPage.jsx';
+import { PublicLayout } from './components/PublicLayout.jsx';
+import { HomePage } from './pages/HomePage.jsx';
 
 function App() {
   return (
     <Routes>
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<HomePage />} />
+      </Route>
+
       <Route path="/admin/login" element={<LoginPage />} />
 
       <Route path="/admin/dashboard" element={
@@ -61,7 +67,7 @@ function App() {
         }
       />
 
-      <Route path="*" element={<Navigate to="/admin/login" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
