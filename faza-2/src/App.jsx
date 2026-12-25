@@ -6,6 +6,7 @@ import { EventFormPage } from './pages/admin/EventFormPage.jsx';
 import { VenuesPage } from './pages/admin/VenuesPage.jsx';
 import { PublicLayout } from './components/PublicLayout.jsx';
 import { HomePage } from './pages/HomePage.jsx';
+import { EventDetailsPage } from './pages/EventDetailsPage.jsx';
 
 function App() {
   return (
@@ -66,7 +67,11 @@ function App() {
           </ProtectedRoute>
         }
       />
-
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/events/:eventId" element={<EventDetailsPage />} />
+      </Route>
+      
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -1,3 +1,5 @@
+import { createDate } from './dateUtils.js';
+
 export function formatPrice(price) {
   if (price === null || price === undefined) {
     return 'Cena nepoznata';
@@ -9,7 +11,6 @@ export function formatPrice(price) {
 
   return price + ' din';
 }
-
 
 export function getPriceClass(price) {
   if (price === null || price === undefined) {
@@ -31,12 +32,12 @@ export function formatTime(timeValue) {
   return timeValue.substring(0, 5) + 'h';
 }
 
-
 export function formatRating(venue) {
   if (!venue || venue.googleRating === null || venue.googleRating === undefined) {
     return '';
   }
 
+  // PROMENA: uvek jedna decimala, da ocena 4 piše kao "4.0"
   return '★ ' + Number(venue.googleRating).toFixed(1);
 }
 
@@ -46,4 +47,26 @@ export function getEventWord(count) {
   }
 
   return 'događaja';
+}
+
+export function formatLongDate(dateValue) {
+  if (!dateValue) {
+    return '—';
+  }
+
+  const text = createDate(dateValue).toLocaleDateString('sr-Latn-RS', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long'
+  });
+
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+export function getYearText(dateValue) {
+  if (!dateValue) {
+    return '';
+  }
+
+  return createDate(dateValue).getFullYear() + '.';
 }

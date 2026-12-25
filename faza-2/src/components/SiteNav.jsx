@@ -1,8 +1,30 @@
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 export const SiteNav = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  let navClass = 'site-nav';
+  let backButton = null;
+
+  function handleBack() {
+    if (location.key === 'default') {
+      navigate('/');
+    } else {
+      navigate(-1);
+    }
+  }
+
+  if (location.pathname.startsWith('/events/')) {
+    navClass = 'site-nav site-nav-details';
+    backButton = (
+      <button type="button" className="site-nav-back" onClick={handleBack}>
+        ← Nazad
+      </button>
+    );
+  }
+
   return (
-    <nav className="site-nav" aria-label="Glavna navigacija">
+    <nav className={navClass} aria-label="Glavna navigacija">
       <Link className="site-nav-logo" to="/">
         <img className="site-nav-logo-image" src="/logo.png" alt="" />
         <span>
@@ -11,6 +33,7 @@ export const SiteNav = () => {
       </Link>
 
       <div className="site-nav-right">
+        {backButton}
         <a
           className="site-nav-instagram"
           href="https://www.instagram.com/nisevents.018"

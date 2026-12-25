@@ -25,3 +25,7 @@ export async function getPublicCategories() {
 export async function getPublicVenues() {
   return await getJson('/api/venues');
 }
+
+export async function getPublicEvent(eventId) {
+  return await getJson('/api/events/' + eventId);
+}
