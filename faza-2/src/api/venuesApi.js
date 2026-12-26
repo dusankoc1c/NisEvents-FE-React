@@ -20,7 +20,7 @@ export async function createVenue (payload){
 }
 
 export async function updateVenue(venueId, payload){
-    const response  = await authFetch('/api/venues/ ' + venueId, {
+    const response  = await authFetch('/api/venues/' + venueId, {
         method : 'PUT',
         body : JSON.stringify(payload)
     });

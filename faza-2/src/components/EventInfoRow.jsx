@@ -1,5 +1,3 @@
-import { Children } from "react";
-
 export const EventInfoRow= ({icon, title, detail, children }) => {
     let detailBox = null;
 

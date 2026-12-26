@@ -16,7 +16,9 @@ export async function authFetch(path, options) {
 
   const response = await fetch(API + path, requestOptions);
 
-  if (response.status === 401) {
+  // Spring Security vraća 403 i za istekao/nevažeći token (ne samo za pravo "nemaš pristup"),
+  // pa oba statusa tretiramo kao da je sesija istekla.
+  if (response.status === 401 || response.status === 403) {
     throw new Error('UNAUTHORIZED');
   }
 

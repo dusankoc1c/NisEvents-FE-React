@@ -53,8 +53,8 @@ export const EventFormPage = () => {
               setImagePreview(buildImageUrl(eventData.imageUrl));
             }
           } catch (error) {
-  console.log('Greška pri učitavanju:', error);
-  if (error.message === 'UNAUTHORIZED') {
+            if (error.message === 'UNAUTHORIZED') {
+              handleUnauthorized();
             } else {
               setLoadError('Greška pri učitavanju podataka.');
             }
@@ -173,7 +173,7 @@ export const EventFormPage = () => {
       );
     }
 
-    let content = null;
+    let content;
     if (isLoading) {
       content = <p className="form-message">Učitavanje...</p>;
     } else if (loadError !== '') {

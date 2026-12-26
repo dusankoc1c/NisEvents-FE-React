@@ -6,7 +6,7 @@ export const EventRow = ({ eventItem, onEdit, onDelete }) => {
     let categoryName = '-';
     let venueName = '-';
     let timeText = '-';
-    let statusBadge = null;
+    let statusBadge;
     let ratingBox = null;
 
     if (eventItem.venue && eventItem.venue.googleRating !== null && eventItem.venue.googleRating !== undefined) {

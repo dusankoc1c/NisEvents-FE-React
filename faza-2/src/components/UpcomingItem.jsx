@@ -11,7 +11,7 @@ export const UpcomingItem = ({ eventItem }) => {
   let categoryName = '—';
   let venueName = '—';
   let ratingBox = null;
-  let imageBox = null;
+  let imageBox;
 
   if (extraPriceClass !== '') {
     priceClass = 'upcoming-item-price ' + extraPriceClass;

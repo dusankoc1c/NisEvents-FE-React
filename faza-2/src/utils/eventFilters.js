@@ -5,10 +5,10 @@ export function filterEvents(events, activeFilter, searchText) {
   for (let index = 0; index < events.length; index++) {
     const eventItem = events[index];
     let isVisible = true;
-    let title = '';
+    let title;
     let venueName = '';
     let categoryName = '';
-    let matchesSearch = false;
+    let matchesSearch;
 
     if (activeFilter === 'featured' && !eventItem.featured) {
       isVisible = false;

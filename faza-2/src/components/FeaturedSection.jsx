@@ -5,7 +5,7 @@ import { getEventWord } from '../utils/eventDisplay.js';
 
 export const FeaturedSection = ({ statusMessage, events }) => {
   const smallCards = [];
-  let content = null;
+  let content;
   let countText = '';
 
   if (statusMessage !== '') {

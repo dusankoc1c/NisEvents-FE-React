@@ -1,4 +1,4 @@
-import { use, useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useState } from "react";
 
 const SHARE_TEXT = "Podeli";
 
@@ -34,7 +34,7 @@ export const EventActions = ({ title, mapsUrl}) => {
         // clipboard ne postoji na http adresi koja nije localhost (npr. telefon na lokalnoj mreži)
         setShareText('Kopiraj adresu gore');
       }
-    } catch (error) {
+    } catch {
       // Ovde dolazimo i kad korisnik sam zatvori prozor za deljenje, pa ne prikazujemo grešku
     }
   }

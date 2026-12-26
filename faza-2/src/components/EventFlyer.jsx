@@ -2,7 +2,7 @@ import {buildImageUrl} from '../api/api.js'
 
 export const EventFlyer = ({ imageUrl, title}) => {
     const fullImageUrl = buildImageUrl(imageUrl);
-    let content = null;
+    let content;
 
     if(fullImageUrl !== ''){
         content = (

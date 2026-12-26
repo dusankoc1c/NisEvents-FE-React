@@ -1,4 +1,4 @@
-import { use, useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { AdminHeader } from '../../components/AdminHeader.jsx';
 import { FormAlert } from '../../components/FormAlert.jsx';
@@ -110,8 +110,8 @@ export const VenuesPage = () => {
           await createVenue(payload);
         }
         resetForm();
-        await loadVenues;
-        showAlert('succes', successMessage);
+        await loadVenues();
+        showAlert('success', successMessage);
       }catch (error) {
       if (error.message === 'UNAUTHORIZED') {
         handleUnauthorized();
@@ -158,7 +158,7 @@ export const VenuesPage = () => {
   }
 
   // priprema prikaza
-  let content = null;
+  let content;
   if(isLoading){
     content = <p className='dashboard-message'>Ucitavnje...</p>;
   }else if(loadError !== ''){

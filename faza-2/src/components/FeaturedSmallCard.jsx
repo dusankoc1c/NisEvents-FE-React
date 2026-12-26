@@ -8,7 +8,7 @@ export const FeaturedSmallCard = ({ eventItem }) => {
   const imageUrl = buildImageUrl(eventItem.imageUrl);
   let categoryName = 'Događaj';
   let venueName = '—';
-  let imageBox = null;
+  let imageBox;
 
   if (eventItem.category) {
     categoryName = eventItem.category.name;

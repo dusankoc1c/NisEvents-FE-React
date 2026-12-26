@@ -16,7 +16,7 @@ export const UpcomingSection = ({
   onShowAll
 }) => {
   const rows = [];
-  let listContent = null;
+  let listContent;
   let loadMoreButton = null;
   let countText = '';
 
