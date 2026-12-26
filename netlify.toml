@@ -1,8 +1,9 @@
 [build]
   base = "faza-2"
   command = "npm run build"
-  publish = "faza-2/dist"
-  functions = "faza-2/netlify/functions"
+  publish = "dist"
+  functions = "netlify/functions"
+  edge_functions = "netlify/edge-functions"
 
 [functions]
   node_bundler = "esbuild"
