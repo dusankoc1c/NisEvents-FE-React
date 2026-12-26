@@ -1,16 +1,85 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-GRZ2FHN8QF"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // send_page_view isključen jer je ovo SPA — svaku stranicu prijavljujemo
+      // ručno pri promeni rute (vidi App.jsx), da izbegnemo duplu prvu posetu.
+      gtag('config', 'G-GRZ2FHN8QF', { send_page_view: false });
+    </script>
+
     <title>Dešavanja u Nišu - Izlasci, Noćni Život, Koncerti | NišEvents</title>
     <meta name="description" content="Šta se dešava u Nišu ovaj vikend? Koncerti, festivali, živa muzika, noćni život i sve što vredi posetiti. Gde izaći u Nišu — sve na jednom mestu, uvek ažurirano." />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="keywords" content="desavanja u Nisu, Nis desavanja, gde izaci u Nisu, Nis izlasci, vikend Niš, živa muzika Niš, šta raditi u Nišu, izlasci Niš, festivali Niš, noćni život Niš, Nis danas, događaji Niš, NisEvents" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="NišEvents" />
+
+    <link rel="canonical" href="https://nisevents.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dešavanja u Nišu - Izlasci, Noćni Život, Koncerti | NišEvents" />
+    <meta property="og:description" content="Šta se dešava u Nišu ovaj vikend? Koncerti, festivali, živa muzika i noćni život — sve na jednom mestu." />
+    <meta property="og:url" content="https://nisevents.com/" />
+    <meta property="og:site_name" content="NišEvents" />
+    <meta property="og:locale" content="sr_RS" />
+    <meta property="og:image" content="https://nisevents.com/nis-hero.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Dešavanja u Nišu - NišEvents" />
+    <meta name="twitter:description" content="Koncerti, festivali, živa muzika i noćni život u Nišu — sve na jednom mestu." />
+    <meta name="twitter:image" content="https://nisevents.com/nis-hero.jpg" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "NišEvents",
+      "alternateName": ["Nis Events", "NisEvents", "Niš Events"],
+      "url": "https://nisevents.com/",
+      "description": "Platforma za dešavanja u Nišu — koncerti, festivali, izložbe i noćni život",
+      "inLanguage": "sr",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://nisevents.com/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "NišEvents",
+      "url": "https://nisevents.com/",
+      "description": "Platforma za sva dešavanja u Nišu",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Niš",
+        "addressRegion": "Nišavski okrug",
+        "addressCountry": "RS"
+      }
+    }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Gelasio:ital,wght@0,700;1,700&family=Fraunces:wght@700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
     <div id="root"></div>

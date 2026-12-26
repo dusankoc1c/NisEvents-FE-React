@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { AboutHero } from '../components/AboutHero.jsx';
 import { AboutStats } from '../components/AboutStats.jsx';
 import { OrganizerCard } from '../components/OrganizerCard.jsx';
@@ -48,15 +49,6 @@ export const AboutPage = () => {
     }
   }, [location.key, location.hash]);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'O nama i Kontakt | NišEvents — Dešavanja u Nišu';
-
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
-
   // ===== 3. AKCIJE =====
   function handleSuggestEvent() {
     setTopic(EVENT_SUGGESTION_TOPIC);
@@ -67,6 +59,32 @@ export const AboutPage = () => {
   // ===== 4. PRIKAZ =====
   return (
     <div className="about-page">
+      <SeoHead
+        title="O nama i Kontakt | NišEvents — Dešavanja u Nišu"
+        description="Saznaj više o NišEvents platformi — jedinom mestu gde možeš pronaći sva dešavanja u Nišu. Koncerti, festivali, živa muzika, noćni život. Kontaktiraj nas."
+        path="/about"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'O nama i Kontakt — NišEvents',
+            url: 'https://nisevents.com/about',
+            description: 'Kontakt stranica NišEvents platforme za dešavanja u Nišu',
+            publisher: {
+              '@type': 'Organization',
+              name: 'NišEvents',
+              url: 'https://nisevents.com/',
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Niš',
+                addressRegion: 'Nišavski okrug',
+                addressCountry: 'RS'
+              }
+            }
+          }
+        ]}
+      />
+
       <AboutHero onWrite={scrollToForm} />
 
       <div className="about-body">

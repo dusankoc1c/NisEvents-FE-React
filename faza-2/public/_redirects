@@ -1,0 +1,20 @@
+# Kanonski domen: HTTPS, bez www, bez druge šeme (isto kao na starom sajtu)
+http://nisevents.com/*        https://nisevents.com/:splat  301!
+http://www.nisevents.com/*    https://nisevents.com/:splat  301!
+https://www.nisevents.com/*   https://nisevents.com/:splat  301!
+
+# Stare, već indeksirane URL adrese -> nove React rute (čuva SEO vrednost)
+/about.html                       /about                        301!
+/event-details.html               /                              301!
+/event-details.html  id=:id       /events/:id                   301!
+/admin/login12.html               /admin/login                  301!
+/admin/dashboard.html             /admin/dashboard               301!
+/admin/venues.html                /admin/venues                  301!
+/admin/event-form.html            /admin/events/new               301!
+
+# Živi sitemap (generisan iz API-ja pri svakom zahtevu, uvek ažuran)
+/sitemap.xml    /.netlify/functions/sitemap    200
+
+# SPA fallback - mora biti poslednji. Ako postoji pravi statičan fajl na
+# ovoj putanji (npr. prerenderovan /about), Netlify ga servira pre ovog pravila.
+/*    /index.html   200

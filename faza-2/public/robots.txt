@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Zabranjeno indeksiranje admin dela
+Disallow: /admin/
+
+# Sitemap lokacija
+Sitemap: https://nisevents.com/sitemap.xml

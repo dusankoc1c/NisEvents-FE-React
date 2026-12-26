@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { HeroSection } from '../components/HeroSection.jsx';
 import { CountdownSection } from '../components/CountdownSection.jsx';
 import { FeaturedSection } from '../components/FeaturedSection.jsx';
@@ -130,6 +131,41 @@ export const HomePage = () => {
   // prikaz
   return (
     <>
+      <SeoHead
+        title="Dešavanja u Nišu - Izlasci, Noćni Život, Koncerti | NišEvents"
+        description="Šta se dešava u Nišu ovaj vikend? Koncerti, festivali, živa muzika, noćni život i sve što vredi posetiti. Gde izaći u Nišu — sve na jednom mestu, uvek ažurirano."
+        path="/"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'NišEvents',
+            alternateName: ['Nis Events', 'NisEvents', 'Niš Events'],
+            url: 'https://nisevents.com/',
+            description: 'Platforma za dešavanja u Nišu — koncerti, festivali, izložbe i noćni život',
+            inLanguage: 'sr',
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: 'https://nisevents.com/?q={search_term_string}',
+              'query-input': 'required name=search_term_string'
+            }
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'NišEvents',
+            url: 'https://nisevents.com/',
+            description: 'Platforma za sva dešavanja u Nišu',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Niš',
+              addressRegion: 'Nišavski okrug',
+              addressCountry: 'RS'
+            }
+          }
+        ]}
+      />
+
       <HeroSection
         eventCount={eventCountText}
         venueCount={venueCountText}

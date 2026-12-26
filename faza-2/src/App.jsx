@@ -1,4 +1,5 @@
-import {Routes, Route, Navigate} from 'react-router';
+import { useEffect } from 'react';
+import {Routes, Route, Navigate, useLocation} from 'react-router';
 import { LoginPage } from './pages/admin/LoginPage.jsx';
 import { ProtectedRoute } from './components/ProtectedRoute.jsx';
 import { DashboardPage } from './pages/admin/DashboardPage.jsx';
@@ -9,7 +10,22 @@ import { HomePage } from './pages/HomePage.jsx';
 import { EventDetailsPage } from './pages/EventDetailsPage.jsx';
 import { AboutPage } from './pages/AboutPage.jsx';
 
+function useAnalyticsPageView() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: location.pathname + location.search,
+        page_location: window.location.href
+      });
+    }
+  }, [location.pathname, location.search]);
+}
+
 function App() {
+  useAnalyticsPageView();
+
   return (
     <Routes>
       <Route path="/admin/login" element={<LoginPage />} />
