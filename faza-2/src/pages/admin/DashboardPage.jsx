@@ -87,7 +87,7 @@ export const DashboardPage = () => {
         errorBox = <div className="dashboard-error" role="alert">{errorMessage}</div>;
     }
 
-    let content = null;
+    let content;
     if(isLoading){
         content = <p className="dashboard-message">Učitavanje...</p>;
     }else if (errorMessage !== '' && events.length === 0){

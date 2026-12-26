@@ -7,7 +7,7 @@ import { NEXT_EVENTS_COUNT } from '../data/siteConfig.js';
 export const NextEvents = ({ statusMessage, events }) => {
   const [now, setNow] = useState(new Date());
   const rows = [];
-  let content = null;
+  let content;
 
   useEffect(() => {
     const intervalId = setInterval(() => {

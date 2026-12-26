@@ -31,7 +31,7 @@ export const AboutPage = () => {
       try {
         const venues = await getPublicVenues();
         setVenueCount(venues.length);
-      } catch (error) {
+      } catch {
         setVenueCount(null);
       }
     }
@@ -46,7 +46,7 @@ export const AboutPage = () => {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [location.key]);
+  }, [location.key, location.hash]);
 
   useEffect(() => {
     const previousTitle = document.title;

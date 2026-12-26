@@ -53,7 +53,7 @@ export const ContactForm = ({topic, onTopicChange, isSent, onSentChange}) => {
 
         setFormData(createEmptyContactForm());
         onSentChange(true);
-        } catch (error) {
+        } catch {
         setErrorMessage('Greška pri slanju. Pokušaj ponovo ili nam piši na Instagramu.');
         } finally {
         setIsSending(false);

@@ -22,14 +22,12 @@ export function createFormFromVenue(venue) {
 }
 
 export function validateVenueForm(form) {
-  let rating = 0;
-
   if (form.name.trim() === '') {
     return 'Naziv mesta je obavezan.';
   }
 
   if (form.googleRating !== '') {
-    rating = parseFloat(form.googleRating);
+    const rating = parseFloat(form.googleRating);
 
     if (isNaN(rating) || rating < 0 || rating > 5) {
       return 'Ocena mora biti broj između 0 i 5.';

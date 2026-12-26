@@ -57,6 +57,8 @@ export async function uploadEventImage(eventId, imageFile) {
     });
 
     if(!response.ok) {
-        throw new Error('Failed to upload event image');
+        // Poseban tip greške: događaj je već sačuvan, samo slika nije otpremljena
+        // (EventFormPage ovo prepoznaje i ne dozvoljava duplo kreiranje istog događaja).
+        throw new Error('IMAGE_ERROR');
     }
 }

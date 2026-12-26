@@ -9,7 +9,7 @@ export const FeaturedMainCard = ({ eventItem }) => {
   const ratingText = formatRating(eventItem.venue);
   let categoryName = 'Događaj';
   let venueName = '—';
-  let imageBox = null;
+  let imageBox;
   let ratingBox = null;
 
   if (eventItem.category) {

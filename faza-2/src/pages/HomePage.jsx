@@ -52,7 +52,7 @@ export const HomePage = () => {
         setFeaturedEvents(results[1]);
         setCategories(results[2]);
         setVenueCount(results[3].length);
-      } catch (error) {
+      } catch {
         setErrorMessage('Greška pri učitavanju događaja. Pokušaj ponovo kasnije.');
       } finally {
         setIsLoading(false);

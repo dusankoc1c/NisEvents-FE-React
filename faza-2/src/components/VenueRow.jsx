@@ -11,7 +11,7 @@ export const VenueRow = ({venue, onEdit, onDelete}) => {
         addressText = venue.address;
     }
 
-    if(venue.mapUrl) {
+    if(venue.mapsUrl) {
       mapLink = (
       <a className="venue-map-link" href={venue.mapsUrl} target="_blank" rel="noreferrer">
         Otvori mapu

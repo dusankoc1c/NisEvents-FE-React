@@ -1,5 +1,5 @@
 export const ImageUpload = ({ previewUrl, onFileSelected }) => {
-  let areaContent = null;
+  let areaContent;
 
   if (previewUrl !== '') {
     areaContent = (

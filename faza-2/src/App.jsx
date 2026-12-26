@@ -12,10 +12,6 @@ import { AboutPage } from './pages/AboutPage.jsx';
 function App() {
   return (
     <Routes>
-      <Route element={<PublicLayout />}>
-        <Route path="/" element={<HomePage />} />
-      </Route>
-
       <Route path="/admin/login" element={<LoginPage />} />
 
       <Route path="/admin/dashboard" element={
@@ -23,24 +19,6 @@ function App() {
           <DashboardPage />
         </ProtectedRoute>
       } />
-
-      <Route
-        path="/admin/events/new"
-        element={
-          <ProtectedRoute>
-            <EventFormPage />
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/admin/events/:eventId/edit"
-        element={
-          <ProtectedRoute>
-            <EventFormPage />
-          </ProtectedRoute>
-        }
-      />
 
       <Route
         path="/admin/events/new"

@@ -30,7 +30,7 @@ export const EventDetailsPage = () => {
                     setEventItem(results[0]);
                     setAllEvents(results[1]);
                 }
-            }catch(error){
+            }catch{
                 if (!isCancelled) {
                 setErrorMessage('Događaj nije pronađen ili je došlo do greške.');
                 }

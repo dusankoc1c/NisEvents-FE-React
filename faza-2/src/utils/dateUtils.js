@@ -1,34 +1,26 @@
 
 export function createDate(dateValue) {
-  let year = 0;
-  let month = 0;
-  let day = 0;
-  let parts = [];
+  let year;
+  let month;
+  let day;
 
   if (Array.isArray(dateValue)) {
-    year = dateValue[0];
-    month = dateValue[1];
-    day = dateValue[2];
+    [year, month, day] = dateValue;
   } else {
-    parts = dateValue.split('-').map(Number);
-    year = parts[0];
-    month = parts[1];
-    day = parts[2];
+    [year, month, day] = dateValue.split('-').map(Number);
   }
 
   return new Date(year, month - 1, day);
 }
 
 export function isEventPast(dateValue) {
-  let eventDate = null;
-  const now = new Date();
-  const cutoff = new Date();
-
   if (!dateValue) {
     return false;
   }
 
-  eventDate = createDate(dateValue);
+  const now = new Date();
+  const cutoff = new Date();
+  const eventDate = createDate(dateValue);
 
   if (now.getHours() < 3) {
     cutoff.setDate(cutoff.getDate() - 1);
@@ -39,30 +31,23 @@ export function isEventPast(dateValue) {
 }
 
 export function formatDate(dateValue) {
-  let date = null;
-
   if (!dateValue) {
     return '—';
   }
 
-  date = createDate(dateValue);
+  const date = createDate(dateValue);
   return date.toLocaleDateString('sr-Latn-RS', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 export function toDateInputValue(dateValue) {
-  let date = null;
-  let year = 0;
-  let month = '';
-  let day = '';
-
   if (!dateValue) {
     return '';
   }
 
-  date = createDate(dateValue);
-  year = date.getFullYear();
-  month = String(date.getMonth() + 1).padStart(2, '0');
-  day = String(date.getDate()).padStart(2, '0');
+  const date = createDate(dateValue);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
 
   return year + '-' + month + '-' + day;
 }
