@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
+import { SeoHead } from '../components/SeoHead.jsx';
 import { EventFlyer } from '../components/EventFlyer.jsx';
 import { EventTicket } from '../components/EventTicket.jsx';
 import { EventActions } from '../components/EventActions.jsx';
 import { OtherEvents } from '../components/OtherEvents.jsx';
 import { getPublicEvent, getPublicEvents } from '../api/publicApi.js';
-import { isEventPast } from '../utils/dateUtils.js';
+import { isEventPast, toDateInputValue } from '../utils/dateUtils.js';
 import '../styles/home.css';
 import '../styles/event-details.css';
 
@@ -49,24 +50,22 @@ export const EventDetailsPage = () => {
     };
   }, [eventId]);
 
-  useEffect(() => {
-    const previousTitle = document.title;
-
-    if (eventItem !== null) {
-      document.title = eventItem.title + ' — NišEvents';
-    }
-
-    return () => {
-      document.title = previousTitle;
-    };
-  }, [eventItem]);
-
   if (isLoading) {
     return <p className="home-message details-message">Učitavanje...</p>;
   }
 
   if (errorMessage !== '') {
-    return <p className="home-message details-message">{errorMessage}</p>;
+    return (
+      <>
+        <SeoHead
+          title="Događaj nije pronađen | NišEvents"
+          description="Traženi događaj ne postoji ili je uklonjen."
+          path={'/events/' + eventId}
+          noindex={true}
+        />
+        <p className="home-message details-message">{errorMessage}</p>
+      </>
+    );
   }
 
   let categoryName = 'Događaj';
@@ -97,8 +96,45 @@ export const EventDetailsPage = () => {
     );
   }
 
+  const eventDescription = eventItem.description
+    ? eventItem.description.slice(0, 160)
+    : categoryName + ' u Nišu: ' + eventItem.title;
+  const venueName = eventItem.venue && eventItem.venue.name ? eventItem.venue.name : undefined;
+  const isoDate = toDateInputValue(eventItem.eventDate) || undefined;
+
+  const eventJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: eventItem.title,
+    startDate: isoDate,
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    eventStatus: isEventPast(eventItem.eventDate)
+      ? 'https://schema.org/EventMovedOnline'
+      : 'https://schema.org/EventScheduled',
+    image: eventItem.imageUrl ? [eventItem.imageUrl] : undefined,
+    description: eventDescription,
+    location: {
+      '@type': 'Place',
+      name: venueName || 'Niš',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Niš',
+        addressCountry: 'RS'
+      }
+    }
+  };
+
   return (
     <article className="details" key={eventItem.id}>
+      <SeoHead
+        title={eventItem.title + ' — ' + categoryName + ' u Nišu | NišEvents'}
+        description={eventDescription}
+        path={'/events/' + eventItem.id}
+        image={eventItem.imageUrl || undefined}
+        type="article"
+        jsonLd={[eventJsonLd]}
+      />
+
       <div className="details-main">
         <EventFlyer imageUrl={eventItem.imageUrl} title={eventItem.title} />
 
