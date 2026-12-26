@@ -9,7 +9,16 @@ export const CATEGORY_BUTTONS = [
 ];
 
 
-export const FILTER_DAYS = 7;
+export const DAY_BUTTONS = [
+  { value: '', label: 'Sve' },
+  { value: '1', label: 'Pon' },
+  { value: '2', label: 'Uto' },
+  { value: '3', label: 'Sre' },
+  { value: '4', label: 'Čet' },
+  { value: '5', label: 'Pet' },
+  { value: '6', label: 'Sub' },
+  { value: '0', label: 'Ned' }
+];
 
 export const NEXT_EVENTS_COUNT = 3;
 

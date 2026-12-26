@@ -7,6 +7,7 @@ import { VenuesPage } from './pages/admin/VenuesPage.jsx';
 import { PublicLayout } from './components/PublicLayout.jsx';
 import { HomePage } from './pages/HomePage.jsx';
 import { EventDetailsPage } from './pages/EventDetailsPage.jsx';
+import { AboutPage } from './pages/AboutPage.jsx';
 
 function App() {
   return (
@@ -70,6 +71,7 @@ function App() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/events/:eventId" element={<EventDetailsPage />} />
+        <Route path="/about" element={<AboutPage />} />
       </Route>
       
       <Route path="*" element={<Navigate to="/" replace />} />

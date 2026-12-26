@@ -1,23 +1,20 @@
-import { FILTER_DAYS } from '../data/siteConfig.js';
-import { getDayButtons } from '../utils/homeFilters.js';
+import { DAY_BUTTONS } from '../data/siteConfig.js';
 
 export const UpcomingFilters = ({ activeDay, onDayChange, venueNames, activeVenue, onVenueChange }) => {
-  const days = getDayButtons(FILTER_DAYS);
   const dayButtons = [];
   const venueOptions = [];
 
-  for (let index = 0; index < days.length; index++) {
-    const day = days[index];
+  for (let index = 0; index < DAY_BUTTONS.length; index++) {
+    const dayButton = DAY_BUTTONS[index];
     let buttonClass = 'day-button';
 
-    if (day.value === activeDay) {
+    if (dayButton.value === activeDay) {
       buttonClass = 'day-button day-button-active';
     }
 
     dayButtons.push(
-      <button key={day.label} type="button" className={buttonClass} onClick={() => onDayChange(day.value)}>
-        <span>{day.label}</span>
-        <strong>{day.dayNumber}</strong>
+      <button key={dayButton.label} type="button" className={buttonClass} onClick={() => onDayChange(dayButton.value)}>
+        {dayButton.label}
       </button>
     );
   }

@@ -1,10 +1,8 @@
-import { createDate, isEventPast, formatDateShort } from './dateUtils.js';
+import { createDate, isEventPast, formatDateShort, getWeekdayNumber } from './dateUtils.js';
 import { EVENT_DURATION_HOURS } from '../data/siteConfig.js';
 
 
-
 const WEEKDAY_LABELS = ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'];
-
 
 export function getUpcomingEvents(events) {
   const result = [];
@@ -66,25 +64,6 @@ export function getCurrentDay(now) {
   return today;
 }
 
-export function getDayButtons(numberOfDays) {
-  const today = getCurrentDay(new Date());
-  const buttons = [{ value: '', label: 'Sve', dayNumber: '' }];
-
-  for (let index = 0; index < numberOfDays; index++) {
-    // new Date sam prelazi u sledeći mesec ako dan "iskoči" (npr. 32. decembar je 1. januar)
-    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() + index);
-    let label = WEEKDAY_LABELS[date.getDay()];
-
-    if (index === 0) {
-      label = 'Danas';
-    }
-
-    buttons.push({ value: toDateKey(date), label: label, dayNumber: date.getDate() });
-  }
-
-  return buttons;
-}
-
 export function filterByDayAndVenue(events, dayValue, venueName) {
   const result = [];
 
@@ -92,7 +71,7 @@ export function filterByDayAndVenue(events, dayValue, venueName) {
     const eventItem = events[index];
     let isVisible = true;
 
-    if (dayValue !== '' && toDateKey(createDate(eventItem.eventDate)) !== dayValue) {
+    if (dayValue !== '' && getWeekdayNumber(eventItem.eventDate) !== parseInt(dayValue, 10)) {
       isVisible = false;
     }
 
@@ -108,7 +87,6 @@ export function filterByDayAndVenue(events, dayValue, venueName) {
   return result;
 }
 
-
 function getEventStart(eventItem) {
   const start = createDate(eventItem.eventDate);
   const timeParts = eventItem.eventTime.split(':');
@@ -117,7 +95,6 @@ function getEventStart(eventItem) {
 
   return start;
 }
-
 
 export function getNextEvents(events, now, limit) {
   const result = [];
